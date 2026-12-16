@@ -3,177 +3,271 @@
   "type": "device",
   "name": "Eau de Paris",
   "description": {
-    "en": "Consommation d'eau à Paris",
-    "fr": "Intégration Eau de Paris pour Gladys Assistant.",
-    "de": "Eau de Paris-Integration für Gladys Assistant.",
-    "es": "Integración de Eau de Paris para Gladys Assistant."
+    "en": "Follow your Paris water meter and consumption",
+    "fr": "Suivez le compteur et la consommation d’eau à Paris",
+    "de": "Wasserzähler und Verbrauch in Paris verfolgen",
+    "es": "Siga el contador y el consumo de agua en París"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eau-de-paris:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eau-de-paris/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the e-mail and password of your Eau de Paris customer account. Each contract becomes a water meter in Gladys. Readings come from the operator and are not real time.",
+        "fr": "Utilisez l’e-mail et le mot de passe de votre espace client Eau de Paris. Chaque contrat devient un compteur d’eau dans Gladys. Les relevés viennent de l’opérateur et ne sont pas en temps réel.",
+        "de": "Verwenden Sie E-Mail und Passwort Ihres Eau-de-Paris-Kundenkontos. Jeder Vertrag wird in Gladys zu einem Wasserzähler. Die Werte stammen vom Betreiber und sind nicht in Echtzeit.",
+        "es": "Use el correo y la contraseña de su cuenta de cliente de Eau de Paris. Cada contrato se convierte en un contador de agua en Gladys. Las lecturas vienen del operador y no son en tiempo real."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://agence.eaudeparis.fr/",
+          "label": {
+            "en": "Eau de Paris customer area",
+            "fr": "Espace client Eau de Paris",
+            "de": "Eau de Paris Kundenbereich",
+            "es": "Área de cliente Eau de Paris"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "E-mail of your customer account.",
+        "fr": "E-mail de votre espace client.",
+        "de": "E-Mail Ihres Kundenkontos.",
+        "es": "Correo de su cuenta de cliente."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
+      "description": {
+        "en": "Password of your customer account.",
+        "fr": "Mot de passe de votre espace client.",
+        "de": "Passwort Ihres Kundenkontos.",
+        "es": "Contraseña de su cuenta de cliente."
+      }
+    },
+    {
+      "key": "refresh_hours",
+      "type": "number",
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 4,
+      "min": 1,
+      "max": 24,
+      "label": {
+        "en": "Refresh interval (h)",
+        "fr": "Intervalle de rafraîchissement (h)",
+        "de": "Aktualisierungsintervall (Std.)",
+        "es": "Intervalo de actualización (h)"
+      },
+      "description": {
+        "en": "How often the portal is read, in hours.",
+        "fr": "Fréquence de lecture du portail, en heures.",
+        "de": "Wie oft das Portal gelesen wird, in Stunden.",
+        "es": "Con qué frecuencia se lee el portal, en horas."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      }
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_reading",
+      "label": {
+        "en": "New meter reading",
+        "fr": "Nouveau relevé du compteur",
+        "de": "Neue Zählerablesung",
+        "es": "Nueva lectura del contador"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Eau de Paris published a new meter index.",
+        "fr": "Eau de Paris a publié un nouvel index de compteur.",
+        "de": "Eau de Paris hat einen neuen Zählerstand veröffentlicht.",
+        "es": "Eau de Paris publicó un nuevo índice del contador."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Water meter",
+            "fr": "Compteur d’eau",
+            "de": "Wasserzähler",
+            "es": "Contador de agua"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "index_liters",
+          "type": "number",
+          "label": {
+            "en": "Meter index (L)",
+            "fr": "Index du compteur (L)",
+            "de": "Zählerstand (L)",
+            "es": "Índice del contador (L)"
+          }
+        },
+        {
+          "key": "consumption_liters",
+          "type": "number",
+          "label": {
+            "en": "Consumption since previous reading (L)",
+            "fr": "Consommation depuis le relevé précédent (L)",
+            "de": "Verbrauch seit letzter Ablesung (L)",
+            "es": "Consumo desde la lectura anterior (L)"
+          }
+        },
+        {
+          "key": "reading_date",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Reading date",
+            "fr": "Date du relevé",
+            "de": "Ablesedatum",
+            "es": "Fecha de lectura"
+          }
+        },
+        {
+          "key": "contract",
+          "type": "string",
+          "label": {
+            "en": "Contract number",
+            "fr": "Numéro de contrat",
+            "de": "Vertragsnummer",
+            "es": "Número de contrato"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_reading",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Refresh the meter reading",
+        "fr": "Actualiser le relevé du compteur",
+        "de": "Zählerablesung aktualisieren",
+        "es": "Actualizar la lectura del contador"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the Eau de Paris portal now.",
+        "fr": "Interroge le portail Eau de Paris maintenant.",
+        "de": "Liest das Eau-de-Paris-Portal jetzt.",
+        "es": "Consulta el portal de Eau de Paris ahora."
+      },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Water meter (all if empty)",
+            "fr": "Compteur (tous si vide)",
+            "de": "Wasserzähler (alle, wenn leer)",
+            "es": "Contador (todos si vacío)"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "index_liters",
+          "type": "number",
+          "label": {
+            "en": "Meter index (L)",
+            "fr": "Index du compteur (L)",
+            "de": "Zählerstand (L)",
+            "es": "Índice del contador (L)"
+          }
+        },
+        {
+          "key": "consumption_liters",
+          "type": "number",
+          "label": {
+            "en": "Consumption since previous reading (L)",
+            "fr": "Consommation depuis le relevé précédent (L)",
+            "de": "Verbrauch seit letzter Ablesung (L)",
+            "es": "Consumo desde la lectura anterior (L)"
+          }
+        },
+        {
+          "key": "changed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "New reading",
+            "fr": "Nouveau relevé",
+            "de": "Neue Ablesung",
+            "es": "Nueva lectura"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "water_status",
+      "icon": "droplet",
+      "action_timeout_seconds": 30,
+      "label": {
+        "en": "Water meter",
+        "fr": "Compteur d’eau",
+        "de": "Wasserzähler",
+        "es": "Contador de agua"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Meter index, last consumption and reading date.",
+        "fr": "Index du compteur, dernière consommation et date du relevé.",
+        "de": "Zählerstand, letzter Verbrauch und Ablesedatum.",
+        "es": "Índice, último consumo y fecha de lectura."
+      }
     }
-  ]
+  ],
+  "countries": ["FR"]
 }
