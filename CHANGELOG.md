@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - Eau de Paris integration: one water meter device per contract of the customer account, with the meter index and the consumption since the previous reading (liters).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-eau-de-paris/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-eau-de-paris/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-eau-de-paris/releases/tag/v1.1.0
