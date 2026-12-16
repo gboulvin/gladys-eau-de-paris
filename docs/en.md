@@ -1,6 +1,6 @@
 # Eau de Paris
 
-Consommation d'eau à Paris
+Follow the water meter of your Paris home from Gladys.
 
 ## Installation
 
@@ -10,11 +10,17 @@ Consommation d'eau à Paris
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the e-mail and password of your [Eau de Paris customer account](https://agence.eaudeparis.fr/). Optionally change the refresh interval (4 hours by default). Save, then use **Test the connection**: the integration shows how many contracts it found. The service is available in France only, and only through the cloud: your credentials are sent to Eau de Paris and nowhere else.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each contract becomes a water meter in the **Discovery** tab of Gladys. Add it to get two sensors, in liters: the **meter index**, and the **consumption since the previous reading**. Readings come from the operator: they change when Eau de Paris publishes a new one (often daily or less), not in real time.
+
+## Scenes and dashboards
+
+- **Trigger — New meter reading**: fires when a new index is published. Filter by meter; variables: index, consumption, reading date, contract.
+- **Action — Refresh the meter reading**: reads the portal now (one meter, or all if none chosen). Outputs: index, consumption, new reading or not.
+- **Widget — Water meter**: index, last consumption, reading date and a refresh button.
 
 ## Help
 

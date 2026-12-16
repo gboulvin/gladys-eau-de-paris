@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b5fa5"/>
+      <stop offset="1" stop-color="#083a6b"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe0ff"/>
+      <stop offset="1" stop-color="#2aa3e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <path d="M0 440 Q100 410 200 440 T400 440 T600 440 T800 440 V534 H0Z" fill="#ffffff" opacity="0.10"/>
+  <path d="M0 475 Q100 445 200 475 T400 475 T600 475 T800 475 V534 H0Z" fill="#ffffff" opacity="0.10"/>
+  <path d="M400 60 C400 60 285 200 285 275 A115 115 0 0 0 515 275 C515 200 400 60 400 60Z" fill="url(#drop)"/>
+  <path d="M340 285 A62 62 0 0 0 392 342" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#ffffff">Eau de Paris</text>
+  <text x="400" y="470" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#cfeaff">Gladys Assistant</text>
+</svg>

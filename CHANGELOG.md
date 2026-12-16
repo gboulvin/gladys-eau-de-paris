@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Eau de Paris integration, created from the Gladys JavaScript template.
+- Eau de Paris integration: one water meter device per contract of the customer account, with the meter index and the consumption since the previous reading (liters).
+- Scene trigger `new_reading`, scene action `refresh_reading`, dashboard widget `water_status`, and a "Test the connection" button.
+- Documentation and manifest texts in English, French, German and Spanish; cover image.
+
+### Changed
+
+- The Gladys SDK is at its latest version (0.16.1, unchanged).
+
+### Removed
+
+- The demonstration devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-eau-de-paris/commits/main
